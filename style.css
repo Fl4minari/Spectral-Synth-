@@ -5,6 +5,13 @@
 }
 :root {
   --bg: #1b1748;
+  --page-bg: #1b1748;
+  --eye-outer: #41dd8a;
+  --eye-mid: #b8e829;
+  --eye-inner: #c941dd;
+  --eye-pupil: #202020;
+  --mouth-fill: #df39b3;
+  --mouth-teeth: #eeff00;
   --pink: #df39b3;
   --lime: #eeff00;
   --orange: #ff8b00;
@@ -19,16 +26,18 @@
   box-sizing: border-box;
 }
 html {
-  background: var(--bg);
+  background: var(--page-bg);
   scroll-behavior: smooth;
+  transition: background-color var(--color-transition, 1200ms) linear;
 }
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--bg);
+  background: var(--page-bg);
   color: var(--lime);
   font-family: Matemasie, system-ui, sans-serif;
   overflow-x: hidden;
+  transition: background-color var(--color-transition, 1200ms) linear;
 }
 button,
 input {
@@ -38,10 +47,11 @@ input {
   position: relative;
   isolation: isolate;
   width: min(1440px, 100%);
-  height: 1060px;
+  height: 1660px;
   margin: 0 auto;
-  background: var(--bg);
+  background: var(--page-bg);
   overflow: hidden;
+  transition: background-color var(--color-transition, 1200ms) linear;
 }
 .top-note {
   position: absolute;
@@ -57,7 +67,7 @@ input {
 .voice {
   position: absolute;
   top: 0;
-  height: 100%;
+  height: 1060px;
   width: 34%;
   z-index: 2;
   min-width: 0;
@@ -79,29 +89,33 @@ input {
   display: block;
 }
 .voice-one .eye-art {
-  left: 20%;
+  left: 17%;
   width: 79%;
 }
 .oscillator-title {
   position: absolute;
-  top: 31.5%;
-  left: 15%;
+  top: 24.5%;
+  left: 5%;
+  width: 96%;
   margin: 0;
   color: var(--orange);
   font:
-    clamp(27px, 3.3vw, 48px)/1 Matemasie,
+    clamp(22px, 2.7vw, 39px)/1 Matemasie,
     sans-serif;
   white-space: nowrap;
-  transform: rotate(-18deg);
-  transform-origin: left center;
-  letter-spacing: 0.01em;
+  text-align: center;
+  transform: rotate(-12deg);
+  transform-origin: center center;
+  letter-spacing: 0;
   z-index: 3;
 }
+.title-one {
+  left: 15%;
+}
 .title-two {
-  left: 2%;
-  top: 20%;
-  transform: rotate(18deg);
-  transform-origin: left center;
+  left: 0.8%;
+  top: 26%;
+  transform: rotate(12deg);
 }
 .voice-transport {
   position: absolute;
@@ -200,8 +214,8 @@ input {
 .volume-slider {
   position: absolute;
   top: 39.4%;
-  left: 0;
-  width: 100%;
+  left: 5%;
+  width: 90%;
   height: 38px;
 }
 .slider-wrap {
@@ -223,7 +237,7 @@ input {
   top: 50%;
   transform: translateY(-50%);
   width: 100%;
-  height: 46px;
+  height: 7px;
   margin: 0;
   appearance: none;
   -webkit-appearance: none;
@@ -271,9 +285,7 @@ input {
   z-index: 4;
   pointer-events: none;
 }
-.voice-two .volume-slider output {
-  color: var(--cyan);
-}
+
 .wave-selectors {
   position: absolute;
   top: 44.8%;
@@ -306,7 +318,7 @@ input {
   pointer-events: none;
 }
 .wave-shape.triangle img {
-  transform: translateY(16px);
+  transform: translateY(6px);
 }
 .wave-shape:hover {
   transform: scale(1.06) rotate(-2deg);
@@ -360,13 +372,13 @@ input {
 }
 .fx-row {
   position: absolute;
-  left: 8%;
+  left: 4%;
   top: 82.5%;
-  width: 84%;
+  width: 92%;
   height: 13.4%;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5%;
   align-items: start;
 }
 .fx-control {
@@ -378,7 +390,7 @@ input {
 }
 .fx-knob {
   position: relative;
-  width: min(100%, 108px);
+  width: min(100%, 88px);
   aspect-ratio: 148/200;
   max-height: 142px;
   border: 0;
@@ -408,7 +420,7 @@ input {
 }
 .fx-control label {
   font:
-    clamp(13px, 1.2vw, 18px)/1.1 Matemasie,
+    clamp(12px, 1.05vw, 16px)/1.1 Matemasie,
     sans-serif;
   color: #ffe500;
   text-align: center;
@@ -420,10 +432,7 @@ input {
     sans-serif;
   color: var(--lime);
 }
-.voice-two .fx-control label,
-.voice-two .fx-control output {
-  color: var(--cyan);
-}
+
 .sequence-label {
   position: absolute;
   left: 0;
@@ -452,9 +461,9 @@ input {
   position: absolute;
   z-index: 1;
   left: 40.6%;
-  top: 33.8%;
+  top: 358px;
   width: 18.3%;
-  height: 59.5%;
+  height: 630px;
   object-fit: fill;
   pointer-events: none;
 }
@@ -503,6 +512,17 @@ input {
 .reset-all {
   right: 14px;
 }
+.tempo-control {
+  right: 112px;
+  top: 9px;
+  gap: 8px;
+}
+.tempo-control input {
+  width: 96px;
+}
+.tempo-control label {
+  font-size: 10px;
+}
 .bottom-bar {
   position: absolute;
   left: 4%;
@@ -520,7 +540,7 @@ input {
   .instrument {
     width: 100%;
     min-width: 900px;
-    height: 1000px;
+    height: 1660px;
   }
   .voice {
     width: 34%;
@@ -534,8 +554,8 @@ input {
   .center-mouth {
     left: 40%;
     width: 18%;
-    top: 36%;
-    height: 56%;
+    top: 358px;
+    height: 630px;
   }
   .oscillator-title {
     font-size: clamp(26px, 3.4vw, 38px);
@@ -558,7 +578,7 @@ input {
   }
   .instrument {
     width: 900px;
-    height: 1000px;
+    height: 1660px;
   }
   .transport {
     font-size: 16px;
@@ -576,5 +596,331 @@ input {
   }
   .tempo-control input {
     width: 70px;
+  }
+}
+
+.eye-svg {
+  overflow: visible;
+}
+.eye-outer {
+  fill: var(--eye-outer);
+  transition: fill var(--color-transition, 1200ms) linear;
+}
+.eye-mid {
+  fill: var(--eye-mid);
+  transition: fill var(--color-transition, 1200ms) linear;
+}
+.eye-inner {
+  fill: var(--eye-inner);
+  transition: fill var(--color-transition, 1200ms) linear;
+}
+.eye-pupil {
+  fill: var(--eye-pupil);
+  stroke: var(--eye-pupil);
+  transition:
+    fill var(--color-transition, 1200ms) linear,
+    stroke var(--color-transition, 1200ms) linear;
+}
+.mouth-svg .mouth-fill {
+  fill: var(--mouth-fill);
+  transition: fill var(--color-transition, 1200ms) linear;
+}
+.mouth-svg .mouth-teeth {
+  fill: var(--mouth-teeth);
+  transition: fill var(--color-transition, 1200ms) linear;
+}
+
+.lower-controls {
+  position: absolute;
+  top: 1010px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 42px;
+  z-index: 8;
+}
+.mode-button {
+  border: 0;
+  background: transparent;
+  color: var(--purple);
+  font:
+    16px/1 Matemasie,
+    sans-serif;
+  cursor: pointer;
+  padding: 8px 12px;
+  transition:
+    transform 0.15s,
+    color 0.3s;
+}
+.mode-button:hover {
+  transform: scale(1.08);
+  color: var(--lime);
+}
+.drum-kit {
+  position: absolute;
+  top: 1090px;
+  left: 9%;
+  width: 82%;
+  z-index: 4;
+  padding: 12px 0 24px;
+  border-top: 2px solid #ffffff20;
+}
+.drum-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 38px;
+  margin-bottom: 24px;
+}
+.drum-header h2 {
+  margin: 0;
+  color: var(--orange);
+  font:
+    22px/1 Matemasie,
+    sans-serif;
+  letter-spacing: 0.04em;
+}
+.drum-transport {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.drum-transport .transport {
+  font-size: 15px;
+}
+.drum-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.drum-row {
+  display: grid;
+  grid-template-columns: 92px repeat(8, minmax(0, 1fr));
+  gap: 12px;
+  align-items: center;
+}
+.drum-name {
+  font:
+    14px/1 Matemasie,
+    sans-serif;
+  color: var(--lime);
+  letter-spacing: 0.04em;
+}
+.drum-pad {
+  appearance: none;
+  border: 6px solid var(--pad-color, #41dd8a);
+  border-radius: 0;
+  background: transparent;
+  aspect-ratio: 1.35/1;
+  min-width: 0;
+  cursor: pointer;
+  padding: 0;
+  transition:
+    background-color 0.16s,
+    border-color 0.16s,
+    transform 0.12s,
+    box-shadow 0.16s;
+}
+.drum-row[data-track="kick"] .drum-pad {
+  --pad-color: #41dd8a;
+}
+.drum-row[data-track="snare"] .drum-pad {
+  --pad-color: #b8e829;
+}
+.drum-row[data-track="hat"] .drum-pad {
+  --pad-color: #ffe500;
+}
+.drum-row[data-track="perc"] .drum-pad {
+  --pad-color: #c941dd;
+}
+.drum-pad:hover {
+  transform: scale(1.04);
+}
+.drum-pad.is-on {
+  background: var(--pad-color);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--pad-color), transparent 40%);
+}
+.drum-pad.is-playing {
+  outline: 3px solid #ffffffb0;
+  outline-offset: 3px;
+}
+.drum-hint {
+  text-align: center;
+  color: #ffffff70;
+  font: 10px/1.4 monospace;
+  letter-spacing: 0.18em;
+  margin: 22px 0 0;
+}
+.spectate-exit {
+  display: none;
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 10000;
+  border: 0;
+  background: transparent;
+  color: var(--lime);
+  font:
+    24px Matemasie,
+    sans-serif;
+  cursor: pointer;
+  padding: 16px 30px;
+  text-shadow: 0 2px 12px #000;
+}
+body.spectate-mode {
+  overflow: hidden;
+  background: var(--page-bg);
+  width: 100vw;
+  height: 100vh;
+  min-height: 0;
+}
+body.spectate-mode .instrument {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  margin: 0;
+  width: 1440px;
+  min-width: 1440px;
+  height: 1660px;
+  min-height: 1660px;
+  max-width: none;
+  overflow: hidden;
+  transform: translateX(-50%) scale(var(--spectate-scale, 1));
+  transform-origin: top center;
+}
+body.spectate-mode .voice > :not(.eye-art) {
+  visibility: hidden;
+  pointer-events: none;
+}
+body.spectate-mode
+  .instrument
+  > :not(.voice):not(.center-mouth):not(#spectate-exit) {
+  visibility: hidden;
+  pointer-events: none;
+}
+body.spectate-mode #spectate-exit {
+  display: block;
+}
+@media (max-width: 760px) {
+  .drum-kit {
+    left: 4%;
+    width: 92%;
+  }
+  .drum-row {
+    grid-template-columns: 66px repeat(8, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .drum-pad {
+    border-width: 4px;
+  }
+  .drum-header {
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .drum-transport {
+    gap: 12px;
+  }
+  .lower-controls {
+    gap: 20px;
+  }
+  .mode-button {
+    font-size: 14px;
+  }
+}
+
+.drum-kit.is-collapsed {
+  display: none;
+}
+
+/* The range element itself is thumb-height; its track is centered inside it. */
+.slider-wrap input[type="range"] {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100%;
+  height: 48px !important;
+  min-height: 48px;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  outline: none;
+  z-index: 3;
+}
+.slider-wrap input[type="range"]::-webkit-slider-runnable-track {
+  height: 7px;
+  border: 0;
+  background: transparent;
+}
+.slider-wrap input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 48px;
+  height: 48px;
+  margin-top: -20.5px;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+.slider-wrap input[type="range"]::-moz-range-track {
+  height: 7px;
+  border: 0;
+  background: transparent;
+}
+.slider-wrap input[type="range"]::-moz-range-thumb {
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+/* Top transport utility row */
+.global-start,
+.global-stop,
+.global-randomize {
+  opacity: 0.72;
+  transition: none;
+}
+.global-start:hover,
+.global-stop:hover,
+.global-randomize:hover {
+  opacity: 0.72;
+  color: var(--lime);
+  transform: none;
+}
+.global-start:active,
+.global-stop:active,
+.global-randomize:active {
+  opacity: 0.72;
+  transform: none;
+}
+.global-randomize {
+  position: absolute;
+  top: 9px;
+  left: 245px;
+  border: 0;
+  background: transparent;
+  color: var(--lime);
+  font: 10px monospace;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  z-index: 4;
+}
+@media (max-width: 760px) {
+  .global-randomize {
+    left: 242px;
   }
 }

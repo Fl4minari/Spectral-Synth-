@@ -1,279 +1,120 @@
 <!doctype html>
 <html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SYNTHMM — psychedelic dual synthesizer</title>
-    <link rel="stylesheet" href="style.css" />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/15.1.22/Tone.js"></script>
-    <script defer src="script.js"></script>
-  </head>
-  <body>
-    <main class="instrument" aria-label="SYNTHMM psychedelic dual synthesizer">
-      <div class="top-note">SPECTRAL SYNTH</div>
-      <section class="voice voice-one" data-voice="1" aria-label="Осциллятор 1">
-        <img class="eye-art" src="assets/eye1.svg" alt="" />
-        <h1 class="oscillator-title title-one">OSCILLATOR 1</h1>
-        <div class="voice-transport">
-          <button class="transport start" data-action="start">START</button>
-          <button class="transport mute" data-action="mute">MUTE</button>
-          <button class="transport stop" data-action="stop">STOP</button>
-          <button class="transport reset" data-action="reset">RESET</button>
-        </div>
-
-        <div class="volume-art">
-          <img class="volume-pointer" src="assets/volume1.svg" alt="" /><label
-            for="volume-1"
-            >Volume</label
-          >
-        </div>
-        <div class="slider-wrap volume-slider">
-          <img class="slider-line" src="assets/volumeline.svg" alt="" /><input
-            id="volume-1"
-            type="range"
-            min="0"
-            max="100"
-            value="70"
-            aria-label="Громкость осциллятора 1"
-          /><output id="volume-out-1">70%</output>
-        </div>
-
-        <div
-          class="wave-selectors"
-          role="group"
-          aria-label="Форма волны первого осциллятора"
-        >
-          <button
-            class="wave-shape saw selected"
-            data-wave="sawtooth"
-            aria-label="Пилообразная волна"
-          >
-            <img src="assets/saw.svg" alt="" />
-          </button>
-          <button
-            class="wave-shape square"
-            data-wave="square"
-            aria-label="Прямоугольная волна"
-          >
-            <img src="assets/square.svg" alt="" />
-          </button>
-          <button
-            class="wave-shape triangle"
-            data-wave="triangle"
-            aria-label="Треугольная волна"
-          >
-            <img src="assets/triangle.svg" alt="" />
-          </button>
-        </div>
-
-        <div class="slider-wrap attack-slider">
-          <label for="attack-1">Attack</label
-          ><img class="slider-line" src="assets/attackline.svg" alt="" /><input
-            id="attack-1"
-            type="range"
-            min="0"
-            max="100"
-            value="20"
-            aria-label="Attack осциллятора 1"
-          /><output id="attack-out-1">20%</output>
-        </div>
-        <div class="slider-wrap release-slider">
-          <label for="release-1">Release</label
-          ><img class="slider-line" src="assets/releaseline.svg" alt="" /><input
-            id="release-1"
-            type="range"
-            min="0"
-            max="100"
-            value="50"
-            aria-label="Release осциллятора 1"
-          /><output id="release-out-1">50%</output>
-        </div>
-
-        <div class="fx-row">
-          <div class="fx-control">
-            <button
-              class="fx-knob"
-              id="distortion-1"
-              data-fx="distortion"
-              aria-label="Интенсивность дисторшна первого осциллятора"
-            >
-              <img
-                class="knob-base"
-                src="assets/distortion-base.svg"
-                alt=""
-              /><img
-                class="knob-pointer"
-                src="assets/distortion-pointer.svg"
-                alt=""
-              /></button
-            ><label for="distortion-1">Distortion</label
-            ><output id="distortion-out-1">25%</output>
-          </div>
-          <div class="fx-control">
-            <button
-              class="fx-knob"
-              id="reverb-1"
-              data-fx="reverb"
-              aria-label="Интенсивность реверберации первого осциллятора"
-            >
-              <img class="knob-base" src="assets/reverb-base.svg" alt="" /><img
-                class="knob-pointer"
-                src="assets/reverb-pointer.svg"
-                alt=""
-              /></button
-            ><label for="reverb-1">Reverb</label
-            ><output id="reverb-out-1">30%</output>
-          </div>
-        </div>
-        <div class="sequence-label">
-          SEQUENCE A <span class="live-state" id="state-1">● READY</span>
-        </div>
-      </section>
-
-      <img
-        class="center-mouth"
-        src="assets/mouth.svg"
-        alt=""
-        aria-hidden="true"
-      />
-
-      <section class="voice voice-two" data-voice="2" aria-label="Осциллятор 2">
-        <img class="eye-art" src="assets/eye2.svg" alt="" />
-        <h2 class="oscillator-title title-two">OSCILLATOR 2</h2>
-        <div class="voice-transport">
-          <button class="transport start" data-action="start">START</button>
-          <button class="transport mute" data-action="mute">MUTE</button>
-          <button class="transport stop" data-action="stop">STOP</button>
-          <button class="transport reset" data-action="reset">RESET</button>
-        </div>
-
-        <div class="volume-art">
-          <img class="volume-pointer" src="assets/volume2.svg" alt="" /><label
-            for="volume-2"
-            >Volume</label
-          >
-        </div>
-        <div class="slider-wrap volume-slider">
-          <img class="slider-line" src="assets/volumeline.svg" alt="" /><input
-            id="volume-2"
-            type="range"
-            min="0"
-            max="100"
-            value="70"
-            aria-label="Громкость осциллятора 2"
-          /><output id="volume-out-2">70%</output>
-        </div>
-
-        <div
-          class="wave-selectors"
-          role="group"
-          aria-label="Форма волны второго осциллятора"
-        >
-          <button
-            class="wave-shape triangle"
-            data-wave="triangle"
-            aria-label="Треугольная волна"
-          >
-            <img src="assets/triangle.svg" alt="" />
-          </button>
-          <button
-            class="wave-shape square"
-            data-wave="square"
-            aria-label="Прямоугольная волна"
-          >
-            <img src="assets/square.svg" alt="" />
-          </button>
-          <button
-            class="wave-shape saw selected"
-            data-wave="sawtooth"
-            aria-label="Пилообразная волна"
-          >
-            <img src="assets/saw.svg" alt="" />
-          </button>
-        </div>
-
-        <div class="slider-wrap attack-slider">
-          <label for="attack-2">Attack</label
-          ><img class="slider-line" src="assets/attackline.svg" alt="" /><input
-            id="attack-2"
-            type="range"
-            min="0"
-            max="100"
-            value="20"
-            aria-label="Attack осциллятора 2"
-          /><output id="attack-out-2">20%</output>
-        </div>
-        <div class="slider-wrap release-slider">
-          <label for="release-2">Release</label
-          ><img class="slider-line" src="assets/releaseline.svg" alt="" /><input
-            id="release-2"
-            type="range"
-            min="0"
-            max="100"
-            value="50"
-            aria-label="Release осциллятора 2"
-          /><output id="release-out-2">50%</output>
-        </div>
-
-        <div class="fx-row">
-          <div class="fx-control">
-            <button
-              class="fx-knob"
-              id="distortion-2"
-              data-fx="distortion"
-              aria-label="Интенсивность дисторшна второго осциллятора"
-            >
-              <img
-                class="knob-base"
-                src="assets/distortion-base.svg"
-                alt=""
-              /><img
-                class="knob-pointer"
-                src="assets/distortion-pointer.svg"
-                alt=""
-              /></button
-            ><label for="distortion-2">Distortion</label
-            ><output id="distortion-out-2">25%</output>
-          </div>
-          <div class="fx-control">
-            <button
-              class="fx-knob"
-              id="reverb-2"
-              data-fx="reverb"
-              aria-label="Интенсивность реверберации второго осциллятора"
-            >
-              <img class="knob-base" src="assets/reverb-base.svg" alt="" /><img
-                class="knob-pointer"
-                src="assets/reverb-pointer.svg"
-                alt=""
-              /></button
-            ><label for="reverb-2">Reverb</label
-            ><output id="reverb-out-2">30%</output>
-          </div>
-        </div>
-        <div class="sequence-label">
-          SEQUENCE B <span class="live-state" id="state-2">● READY</span>
-        </div>
-      </section>
-
-      <div class="tempo-control">
-        <label for="tempo">TEMPO</label><strong id="tempo-value">92</strong
-        ><input
-          id="tempo"
-          type="range"
-          min="60"
-          max="140"
-          value="92"
-          aria-label="Темп"
-        />
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SYNTHMM — psychedelic dual synthesizer</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <main class="instrument" aria-label="SYNTHMM psychedelic dual synthesizer">
+    <section class="voice voice-one" data-voice="1" aria-label="Осциллятор 1">
+      <svg class="eye-art eye-svg" viewBox="0 0 571 388" aria-hidden="true">
+<ellipse class="eye-outer" cx="285.167" cy="193.769" rx="260.155" ry="131.189" transform="rotate(-14.9253 285.167 193.769)"/>
+<ellipse class="eye-mid" cx="284.522" cy="193.792" rx="221.25" ry="111.571" transform="rotate(-14.9253 284.522 193.792)"/>
+<ellipse class="eye-inner" cx="300.373" cy="193.716" rx="175.5" ry="88.5" transform="rotate(-14.9253 300.373 193.716)"/>
+<path class="eye-pupil" d="M285.072 185C283.472 161 309.072 88.3333 322.072 55C349.072 83.8333 403.672 145.3 406.072 160.5C408.472 175.7 384.405 258.833 372.072 298.5C343.738 270.667 286.672 209 285.072 185Z"/>
+</svg>
+      <h1 class="oscillator-title title-one">OSCILLATOR 1</h1>
+      <div class="voice-transport">
+        <button class="transport start" data-action="start">START</button>
+        <button class="transport mute" data-action="mute">MUTE</button>
+        <button class="transport stop" data-action="stop">STOP</button>
+        <button class="transport reset" data-action="reset">RESET</button>
       </div>
-      <button class="global-start" id="global-start">START BOTH ↗</button>
-      <button class="global-stop" id="global-stop">STOP BOTH ■</button>
-      <button class="reset-all" id="reset-all">RESET ALL ↺</button>
-      <footer class="bottom-bar">
-        <span>DESIGNED TO SOUND A LITTLE STRANGE.</span
-        ><span>DUAL SYNTH / V.02</span>
-      </footer>
-    </main>
-  </body>
+
+      <div class="volume-art"><img class="volume-pointer" src="assets/volume1.svg" alt=""><label for="volume-1">Volume</label></div>
+      <div class="slider-wrap volume-slider"><img class="slider-line" src="assets/volumeline.svg" alt=""><input id="volume-1" type="range" min="0" max="100" value="70" aria-label="Громкость осциллятора 1"><output id="volume-out-1">70%</output></div>
+
+      <div class="wave-selectors" role="group" aria-label="Форма волны первого осциллятора">
+        <button class="wave-shape saw" data-wave="sawtooth" aria-label="Пилообразная волна"><img src="assets/saw.svg" alt=""></button>
+        <button class="wave-shape square" data-wave="square" aria-label="Прямоугольная волна"><img src="assets/square.svg" alt=""></button>
+        <button class="wave-shape triangle selected" data-wave="triangle" aria-label="Треугольная волна"><img src="assets/triangle.svg" alt=""></button>
+      </div>
+
+      <div class="slider-wrap attack-slider"><label for="attack-1">Attack</label><img class="slider-line" src="assets/attackline.svg" alt=""><input id="attack-1" type="range" min="0" max="100" value="20" aria-label="Attack осциллятора 1"><output id="attack-out-1">20%</output></div>
+      <div class="slider-wrap release-slider"><label for="release-1">Release</label><img class="slider-line" src="assets/releaseline.svg" alt=""><input id="release-1" type="range" min="0" max="100" value="50" aria-label="Release осциллятора 1"><output id="release-out-1">50%</output></div>
+
+      <div class="fx-row">
+        <div class="fx-control"><button class="fx-knob" id="distortion-1" data-fx="distortion" aria-label="Интенсивность дисторшна первого осциллятора"><img class="knob-base" src="assets/distortion-base.svg" alt=""><img class="knob-pointer" src="assets/distortion-pointer.svg" alt=""></button><label for="distortion-1">Distortion</label><output id="distortion-out-1">25%</output></div>
+        <div class="fx-control"><button class="fx-knob" id="reverb-1" data-fx="reverb" aria-label="Интенсивность реверберации первого осциллятора"><img class="knob-base" src="assets/reverb-base.svg" alt=""><img class="knob-pointer" src="assets/reverb-pointer.svg" alt=""></button><label for="reverb-1">Reverb</label><output id="reverb-out-1">30%</output></div>
+        <div class="fx-control"><button class="fx-knob" id="echo-1" data-fx="echo" aria-label="Интенсивность эха первого осциллятора"><img class="knob-base" src="assets/echo-base.svg" alt=""><img class="knob-pointer" src="assets/echo-pointer.svg" alt=""></button><label for="echo-1">Echo</label><output id="echo-out-1">28%</output></div>
+      </div>
+    </section>
+
+    <svg class="center-mouth mouth-svg" viewBox="0 0 349 930" aria-hidden="true">
+<rect class="mouth-fill" x="8" y="26" width="331" height="879"/>
+<g class="mouth-teeth">
+<path d="M171.254 101.434L130.331 25.3585H212.177L171.254 101.434Z"/><path d="M177.746 828.566L218.669 904.642H136.823L177.746 828.566Z"/>
+<path d="M93.2541 101.434L52.3308 25.3585H134.177L93.2541 101.434Z"/><path d="M255.746 828.566L296.669 904.642H214.823L255.746 828.566Z"/>
+<path d="M50.383 174L19.3463 107.582L2 25H73L57.9958 85.2466L50.383 174Z"/><path d="M298.617 756L329.654 822.418L347 905H276L291.004 844.753L298.617 756Z"/>
+<path d="M300.617 174L331.654 107.582L349 25H278L293.004 85.2466L300.617 174Z"/><path d="M48.383 756L17.3463 822.418L0 905H71L55.9958 844.753L48.383 756Z"/>
+<path d="M248.254 101.434L207.331 25.3585H289.177L248.254 101.434Z"/><path d="M100.746 828.566L141.669 904.642H59.8226L100.746 828.566Z"/>
+</g></svg>
+
+    <section class="voice voice-two" data-voice="2" aria-label="Осциллятор 2">
+      <svg class="eye-art eye-svg" viewBox="0 0 571 388" aria-hidden="true">
+<ellipse class="eye-outer" cx="260.155" cy="131.189" rx="260.155" ry="131.189" transform="matrix(-0.966262 -0.25756 -0.25756 0.966262 570.333 134.011)"/>
+<ellipse class="eye-mid" cx="221.25" cy="111.571" rx="221.25" ry="111.571" transform="matrix(-0.966262 -0.25756 -0.25756 0.966262 528.333 142.97)"/>
+<ellipse class="eye-inner" cx="175.5" cy="88.5" rx="175.5" ry="88.5" transform="matrix(-0.966262 -0.25756 -0.25756 0.966262 462.333 153.404)"/>
+<path class="eye-pupil" d="M285.262 188C286.862 164 261.262 91.3333 248.262 58C221.262 86.8333 166.662 148.3 164.262 163.5C161.862 178.7 185.929 261.833 198.262 301.5C226.595 273.667 283.662 212 285.262 188Z"/>
+</svg>
+      <h2 class="oscillator-title title-two">OSCILLATOR 2</h2>
+      <div class="voice-transport">
+        <button class="transport start" data-action="start">START</button>
+        <button class="transport mute" data-action="mute">MUTE</button>
+        <button class="transport stop" data-action="stop">STOP</button>
+        <button class="transport reset" data-action="reset">RESET</button>
+      </div>
+
+      <div class="volume-art"><img class="volume-pointer" src="assets/volume2.svg" alt=""><label for="volume-2">Volume</label></div>
+      <div class="slider-wrap volume-slider"><img class="slider-line" src="assets/volumeline.svg" alt=""><input id="volume-2" type="range" min="0" max="100" value="70" aria-label="Громкость осциллятора 2"><output id="volume-out-2">70%</output></div>
+
+      <div class="wave-selectors" role="group" aria-label="Форма волны второго осциллятора">
+        <button class="wave-shape triangle selected" data-wave="triangle" aria-label="Треугольная волна"><img src="assets/triangle.svg" alt=""></button>
+        <button class="wave-shape square" data-wave="square" aria-label="Прямоугольная волна"><img src="assets/square.svg" alt=""></button>
+        <button class="wave-shape saw" data-wave="sawtooth" aria-label="Пилообразная волна"><img src="assets/saw.svg" alt=""></button>
+      </div>
+
+      <div class="slider-wrap attack-slider"><label for="attack-2">Attack</label><img class="slider-line" src="assets/attackline.svg" alt=""><input id="attack-2" type="range" min="0" max="100" value="20" aria-label="Attack осциллятора 2"><output id="attack-out-2">20%</output></div>
+      <div class="slider-wrap release-slider"><label for="release-2">Release</label><img class="slider-line" src="assets/releaseline.svg" alt=""><input id="release-2" type="range" min="0" max="100" value="50" aria-label="Release осциллятора 2"><output id="release-out-2">50%</output></div>
+
+      <div class="fx-row">
+        <div class="fx-control"><button class="fx-knob" id="distortion-2" data-fx="distortion" aria-label="Интенсивность дисторшна второго осциллятора"><img class="knob-base" src="assets/distortion-base.svg" alt=""><img class="knob-pointer" src="assets/distortion-pointer.svg" alt=""></button><label for="distortion-2">Distortion</label><output id="distortion-out-2">25%</output></div>
+        <div class="fx-control"><button class="fx-knob" id="reverb-2" data-fx="reverb" aria-label="Интенсивность реверберации второго осциллятора"><img class="knob-base" src="assets/reverb-base.svg" alt=""><img class="knob-pointer" src="assets/reverb-pointer.svg" alt=""></button><label for="reverb-2">Reverb</label><output id="reverb-out-2">30%</output></div>
+        <div class="fx-control"><button class="fx-knob" id="echo-2" data-fx="echo" aria-label="Интенсивность эха второго осциллятора"><img class="knob-base" src="assets/echo-base.svg" alt=""><img class="knob-pointer" src="assets/echo-pointer.svg" alt=""></button><label for="echo-2">Echo</label><output id="echo-out-2">28%</output></div>
+      </div>
+    </section>
+
+    <div class="lower-controls" aria-label="Режимы и драм-машина">
+      <button id="spectate-toggle" class="mode-button">SPECTATE</button>
+      <button id="drum-kit-toggle" class="mode-button">DRUM KIT</button>
+    </div>
+    <section class="drum-kit" id="drum-kit" aria-label="Драм-машина">
+      <div class="drum-header">
+        <h2>DRUM KIT</h2>
+        <div class="drum-transport">
+          <button id="drum-start" class="transport start">START</button>
+          <button id="drum-mute" class="transport mute">MUTE</button>
+          <button id="drum-stop" class="transport stop">STOP</button>
+          <button id="drum-reset" class="transport reset">RESET</button>
+        </div>
+      </div>
+      <div class="drum-grid" id="drum-grid">
+        <div class="drum-row" data-track="kick"><span class="drum-name">KICK</span><button class="drum-pad" data-track="kick" data-step="0" aria-label="Kick step 1" aria-pressed="false"></button><button class="drum-pad" data-track="kick" data-step="1" aria-label="Kick step 2" aria-pressed="false"></button><button class="drum-pad" data-track="kick" data-step="2" aria-label="Kick step 3" aria-pressed="false"></button><button class="drum-pad" data-track="kick" data-step="3" aria-label="Kick step 4" aria-pressed="false"></button><button class="drum-pad" data-track="kick" data-step="4" aria-label="Kick step 5" aria-pressed="false"></button><button class="drum-pad" data-track="kick" data-step="5" aria-label="Kick step 6" aria-pressed="false"></button><button class="drum-pad" data-track="kick" data-step="6" aria-label="Kick step 7" aria-pressed="false"></button><button class="drum-pad" data-track="kick" data-step="7" aria-label="Kick step 8" aria-pressed="false"></button></div>
+        <div class="drum-row" data-track="snare"><span class="drum-name">SNARE</span><button class="drum-pad" data-track="snare" data-step="0" aria-label="Snare step 1" aria-pressed="false"></button><button class="drum-pad" data-track="snare" data-step="1" aria-label="Snare step 2" aria-pressed="false"></button><button class="drum-pad" data-track="snare" data-step="2" aria-label="Snare step 3" aria-pressed="false"></button><button class="drum-pad" data-track="snare" data-step="3" aria-label="Snare step 4" aria-pressed="false"></button><button class="drum-pad" data-track="snare" data-step="4" aria-label="Snare step 5" aria-pressed="false"></button><button class="drum-pad" data-track="snare" data-step="5" aria-label="Snare step 6" aria-pressed="false"></button><button class="drum-pad" data-track="snare" data-step="6" aria-label="Snare step 7" aria-pressed="false"></button><button class="drum-pad" data-track="snare" data-step="7" aria-label="Snare step 8" aria-pressed="false"></button></div>
+        <div class="drum-row" data-track="hat"><span class="drum-name">HI-HAT</span><button class="drum-pad" data-track="hat" data-step="0" aria-label="Hi-hat step 1" aria-pressed="false"></button><button class="drum-pad" data-track="hat" data-step="1" aria-label="Hi-hat step 2" aria-pressed="false"></button><button class="drum-pad" data-track="hat" data-step="2" aria-label="Hi-hat step 3" aria-pressed="false"></button><button class="drum-pad" data-track="hat" data-step="3" aria-label="Hi-hat step 4" aria-pressed="false"></button><button class="drum-pad" data-track="hat" data-step="4" aria-label="Hi-hat step 5" aria-pressed="false"></button><button class="drum-pad" data-track="hat" data-step="5" aria-label="Hi-hat step 6" aria-pressed="false"></button><button class="drum-pad" data-track="hat" data-step="6" aria-label="Hi-hat step 7" aria-pressed="false"></button><button class="drum-pad" data-track="hat" data-step="7" aria-label="Hi-hat step 8" aria-pressed="false"></button></div>
+        <div class="drum-row" data-track="perc"><span class="drum-name">PERC</span><button class="drum-pad" data-track="perc" data-step="0" aria-label="Percussion step 1" aria-pressed="false"></button><button class="drum-pad" data-track="perc" data-step="1" aria-label="Percussion step 2" aria-pressed="false"></button><button class="drum-pad" data-track="perc" data-step="2" aria-label="Percussion step 3" aria-pressed="false"></button><button class="drum-pad" data-track="perc" data-step="3" aria-label="Percussion step 4" aria-pressed="false"></button><button class="drum-pad" data-track="perc" data-step="4" aria-label="Percussion step 5" aria-pressed="false"></button><button class="drum-pad" data-track="perc" data-step="5" aria-label="Percussion step 6" aria-pressed="false"></button><button class="drum-pad" data-track="perc" data-step="6" aria-label="Percussion step 7" aria-pressed="false"></button><button class="drum-pad" data-track="perc" data-step="7" aria-label="Percussion step 8" aria-pressed="false"></button></div>
+      </div>
+    </section>
+    <button id="spectate-exit" class="spectate-exit" aria-label="Вернуться к интерфейсу">RETURN ↗</button>
+
+    <div class="tempo-control"><label for="tempo">TEMPO</label><strong id="tempo-value">92</strong><input id="tempo" type="range" min="60" max="140" value="92" aria-label="Темп"></div>
+    <button class="global-start" id="global-start">START BOTH ↗</button>
+    <button class="global-stop" id="global-stop">STOP BOTH ■</button>
+    <button class="global-randomize" id="global-randomize" title="Случайно изменить настройки, кроме громкости">RANDOMIZE ✳</button>
+    <button class="reset-all" id="reset-all">RESET ALL ↺</button>
+  </main>
+</body>
 </html>
